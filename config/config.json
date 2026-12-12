@@ -1,4 +1,4 @@
-  {
+{
   "log": {
     "loglevel": "warning",
     "error": "/var/log/xray/error.log",
@@ -137,7 +137,7 @@
      },
      {
       "listen": "127.0.0.1",
-      "port": "10006",
+     "port": "10006",
      "protocol": "vmess",
       "settings": {
             "clients": [
@@ -200,7 +200,18 @@
   "outbounds": [
     {
       "protocol": "freedom",
-      "settings": {}
+      "settings": {},
+      "tag": "proxy"
+    },
+    {
+      "protocol": "freedom",
+      "settings": {},
+      "tag": "direct"
+    },
+    {
+      "protocol": "freedom",
+      "settings": {},
+      "tag": "dnsOut"
     },
     {
       "protocol": "blackhole",
@@ -211,6 +222,13 @@
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
+      {
+        "inboundTag": [
+          "api"
+        ],
+        "outboundTag": "api",
+        "type": "field"
+      },
       {
         "inboundTag": [
           "dnsIn"
@@ -226,31 +244,22 @@
         "type": "field"
       },
       {
-        "outboundTag": "direct",
-        "protocol": [
-          "bittorrent"
-        ],
-        "type": "field"
-      },
-      {
-        "type": "field",
-        "outboundTag": "block",       
-        "ip": [
-          "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.0.2.0/24", "192.168.0.0/16", "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24", "::1/128", "fc00::/7", "fe80::/10"]
-      },
-      {
-        "inboundTag": [
-          "api"
-        ],
-        "outboundTag": "api",
-        "type": "field"
-      },
-      {
         "type": "field",
         "outboundTag": "blocked",
         "protocol": [
           "bittorrent"
         ]
+      },
+      {
+        "type": "field",
+        "outboundTag": "blocked",
+        "domain": ["geosite:category-ads-all"]
+      },
+      {
+        "type": "field",
+        "outboundTag": "blocked",
+        "ip": [
+          "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.0.2.0/24", "192.168.0.0/16", "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24", "::1/128", "fc00::/7", "fe80::/10"]
       },
       {
         "type": "field",
@@ -260,25 +269,14 @@
       },
       {
         "type": "field",
-        "outboundTag": "block",       
-        "ip": [
-          "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.0.2.0/24", "192.168.0.0/16", "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24", "::1/128", "fc00::/7", "fe80::/10"]
-      },
-      {
-        "type": "field",
         "outboundTag": "direct",
         "ip": ["223.5.5.5/32", "119.29.29.29/32", "180.76.76.76/32", "114.114.114.114/32", "geoip:cn", "geoip:jp", "geoip:in", "geoip:private"]
       },
       {
         "type": "field",
-        "outboundTag": "reject",
-        "domain": ["geosite:category-ads-all"]
-      },
-      {
-        "type": "field",
         "outboundTag": "direct",
         "network": "tcp,udp"
-      } 
+      }
     ]
   },
   "stats": {},
