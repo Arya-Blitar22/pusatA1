@@ -1,4 +1,4 @@
-### infone mase
+### os 20 
 https://www.aryablitar.com
 
 <p align="center">
@@ -34,3 +34,6 @@ Sedia AkunSsh Premium 10k isp indo & Sgdo
 ### Donasi Donk Seiklasnya 😊
 
 ![logo](https://raw.githubusercontent.com/Arya-Blitar22/st-pusat/main/scc.png)
+
+### all os ada disini
+https://github.com/Arya-Blitar22/st-pusat
